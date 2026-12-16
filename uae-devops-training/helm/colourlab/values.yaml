@@ -1,0 +1,29 @@
+replicaCount: 1
+image:
+  repository: rahees9983/rkapp
+  tag: v1
+imagePullSecrets: []
+service:
+  type: NodePort
+  nodePort: 30080
+mongo:
+  enabled: true
+  image: "mongo:4.4"
+  existingSecret: mongo-auth
+  auth:
+    create: false
+    username: admin
+    password: ""
+    database: colourlab
+  persistence:
+    storageClass: local-path
+    size: 5Gi
+config:
+  APP_TITLE: "UAE DevOps Colour Lab"
+  WELCOME_MESSAGE: "Hello from a Kubernetes ConfigMap!"
+  THEME_COLOR: blue
+  APP_ENV: training
+  RELEASE_TRACK: stable
+  FEATURE_BANNER: "true"
+  ENABLE_DEMO_FAILURES: "false"
+liveMessage: "This message comes from a mounted ConfigMap."

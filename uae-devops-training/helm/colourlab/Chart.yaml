@@ -1,0 +1,6 @@
+apiVersion: v2
+name: colourlab
+description: Classroom web workload with optional MongoDB
+type: application
+version: 0.2.0
+appVersion: "v1"

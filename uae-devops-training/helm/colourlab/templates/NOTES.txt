@@ -1,0 +1,8 @@
+{{- if not .Values.mongo.auth.create }}
+The {{ .Values.mongo.existingSecret }} Secret must exist in {{ .Release.Namespace }}.
+{{- end }}
+{{- if not .Values.mongo.enabled }}
+The MongoDB Service must already exist in this namespace.
+{{- end }}
+Check the web Service address with:
+  kubectl -n {{ .Release.Namespace }} get svc {{ .Release.Name }}-web

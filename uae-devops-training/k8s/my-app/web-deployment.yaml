@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: colourlab
+spec:
+  replicas: 1
+  minReadySeconds: 10
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: colourlab, track: stable}
+  template:
+    metadata:
+      labels: {app: colourlab, track: stable}
+    spec:
+      containers:
+        - name: web
+          image: rahees9983/rkapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: {name: web-config}
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef: {name: mongo-auth, key: MONGO_URI}
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: {fieldPath: metadata.name}
+          resources:
+            requests: {cpu: 50m, memory: 48Mi}
+            limits: {cpu: 300m, memory: 128Mi}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          startupProbe:
+            httpGet: {path: /healthz, port: 8080}
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 5
+            failureThreshold: 3
+          volumeMounts:
+            - name: live
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: live
+          configMap: {name: live-config}
+

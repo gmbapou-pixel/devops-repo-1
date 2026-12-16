@@ -1,0 +1,4 @@
+config:
+  APP_ENV: staging
+  THEME_COLOR: purple
+  WELCOME_MESSAGE: "Welcome to staging"

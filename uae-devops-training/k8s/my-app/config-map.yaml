@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: colourlab
+data:
+  APP_TITLE: "UAE DevOps Colour Lab"
+  WELCOME_MESSAGE: "Hello from a Kubernetes ConfigMap!"
+  THEME_COLOR: "blue"
+  APP_ENV: "training"
+  RELEASE_TRACK: "stable"
+  FEATURE_BANNER: "true"
+  ENABLE_DEMO_FAILURES: "false"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: live-config
+  namespace: colourlab
+data:
+  banner.json: '{"message":"This message comes from a mounted ConfigMap."}'
+
